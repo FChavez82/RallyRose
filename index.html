@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Rally & Rosé - A chic women's tennis tournament celebrating athleticism, elegance, and empowerment. Join us for world-class tennis, fine wine, and unforgettable moments.">
+
+	<title>Rally & Rosé | Women's Tennis Tournament</title>
+
+	<!-- Stylesheet -->
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<!-- ============================================
+	     Header with Navigation
+	     Fixed header with logo and responsive nav
+	     ============================================ -->
+	<header class="header">
+		<div class="header__inner">
+			<!-- Logo -->
+			<a href="index.html" class="logo">
+				Rally <span>&</span> <span>Rosé</span>
+			</a>
+
+			<!-- Desktop Navigation -->
+			<nav class="nav">
+				<ul class="nav__list">
+					<li><a href="index.html" class="nav__link nav__link--active">Home</a></li>
+					<li><a href="schedule.html" class="nav__link">Schedule</a></li>
+					<li><a href="tickets.html" class="nav__link">Tickets</a></li>
+					<li><a href="sponsors.html" class="nav__link">Sponsors</a></li>
+					<li><a href="tickets.html" class="btn btn--primary">Get Tickets</a></li>
+				</ul>
+			</nav>
+
+			<!-- Mobile Menu Toggle (Hamburger) -->
+			<button class="nav-toggle" aria-label="Toggle navigation menu">
+				<span class="nav-toggle__bar"></span>
+				<span class="nav-toggle__bar"></span>
+				<span class="nav-toggle__bar"></span>
+			</button>
+		</div>
+	</header>
+
+	<!-- Mobile Navigation Overlay -->
+	<div class="mobile-nav-overlay"></div>
+
+	<!-- Mobile Navigation Menu -->
+	<nav class="mobile-nav">
+		<ul class="mobile-nav__list">
+			<li><a href="index.html" class="mobile-nav__link mobile-nav__link--active">Home</a></li>
+			<li><a href="schedule.html" class="mobile-nav__link">Schedule</a></li>
+			<li><a href="tickets.html" class="mobile-nav__link">Tickets</a></li>
+			<li><a href="sponsors.html" class="mobile-nav__link">Sponsors</a></li>
+			<li><a href="tickets.html" class="btn btn--primary" style="margin-top: 1rem;">Get Tickets</a></li>
+		</ul>
+	</nav>
+
+	<!-- ============================================
+	     Hero Section
+	     Large visual header with event info
+	     ============================================ -->
+	<section class="hero">
+		<!-- Decorative tennis ball accents -->
+		<div class="tennis-ball tennis-ball--1"></div>
+		<div class="tennis-ball tennis-ball--2"></div>
+
+		<div class="hero__content">
+			<p class="hero__tagline">Where Elegance Meets Athleticism</p>
+			<h1 class="hero__title">Rally <span>&</span> <span>Rosé</span></h1>
+			<p class="hero__subtitle">
+				A chic women's tennis tournament celebrating the perfect blend of
+				competitive spirit, fine wine, and unforgettable moments.
+			</p>
+			<div class="hero__date">Summer 2026 • Location TBA</div>
+			<div class="hero__buttons">
+				<a href="tickets.html" class="btn btn--primary">Get Your Tickets</a>
+				<a href="schedule.html" class="btn btn--secondary">View Schedule</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     About Section
+	     Event description and empowerment message
+	     ============================================ -->
+	<section class="section section--white about">
+		<div class="container">
+			<div class="about__content">
+				<h2 class="text-center">More Than a Tournament</h2>
+				<p class="about__intro">
+					Rally & Rosé is where passion for tennis meets the art of celebration.
+					We've created an experience that honors the strength and grace of women
+					athletes while bringing together a community that appreciates the finer
+					things in life.
+				</p>
+				<p>
+					From thrilling matches on the court to curated wine tastings and elegant
+					evening events, every moment is designed to inspire, empower, and delight.
+					This isn't just a tennis tournament—it's a celebration of women, sport,
+					and the joy of gathering together.
+				</p>
+
+				<div class="about__features">
+					<div class="about__feature">
+						<div class="about__feature-icon">🎾</div>
+						<h4 class="about__feature-title">Elite Competition</h4>
+						<p>World-class tennis featuring top women athletes</p>
+					</div>
+					<div class="about__feature">
+						<div class="about__feature-icon">🍷</div>
+						<h4 class="about__feature-title">Fine Wine</h4>
+						<p>Curated selections from premier vineyards</p>
+					</div>
+					<div class="about__feature">
+						<div class="about__feature-icon">✨</div>
+						<h4 class="about__feature-title">Elegant Events</h4>
+						<p>Exclusive gatherings and networking opportunities</p>
+					</div>
+					<div class="about__feature">
+						<div class="about__feature-icon">💪</div>
+						<h4 class="about__feature-title">Empowerment</h4>
+						<p>Celebrating women's strength and achievement</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     Highlights Section
+	     4-card grid showcasing event features
+	     ============================================ -->
+	<section class="section section--pink">
+		<div class="container">
+			<h2 class="text-center">Event Highlights</h2>
+			<p class="text-center" style="max-width: 600px; margin: 0 auto;">
+				From dawn to dusk, Rally & Rosé delivers an unforgettable experience
+			</p>
+
+			<div class="highlights__grid">
+				<!-- Match Card -->
+				<div class="highlight-card">
+					<div class="highlight-card__icon">🎾</div>
+					<h3 class="highlight-card__title">Championship Matches</h3>
+					<p class="highlight-card__text">
+						Watch elite women athletes compete in thrilling singles and
+						doubles matches. Experience the intensity of professional
+						tennis up close and personal.
+					</p>
+				</div>
+
+				<!-- Events Card -->
+				<div class="highlight-card">
+					<div class="highlight-card__icon">🎪</div>
+					<h3 class="highlight-card__title">Special Events</h3>
+					<p class="highlight-card__text">
+						Exclusive meet-and-greets, tennis clinics with pros, and
+						interactive experiences that bring you closer to the action
+						than ever before.
+					</p>
+				</div>
+
+				<!-- Food & Wine Card -->
+				<div class="highlight-card">
+					<div class="highlight-card__icon">🍷</div>
+					<h3 class="highlight-card__title">Food & Wine</h3>
+					<p class="highlight-card__text">
+						Savor gourmet cuisine paired with exceptional rosé wines
+						from renowned vineyards. Courtside dining elevates the
+						entire experience.
+					</p>
+				</div>
+
+				<!-- After-Party Card -->
+				<div class="highlight-card">
+					<div class="highlight-card__icon">🌙</div>
+					<h3 class="highlight-card__title">Evening Soirée</h3>
+					<p class="highlight-card__text">
+						As the sun sets, the celebration continues with live music,
+						dancing, and mingling under the stars. The perfect finale
+						to an extraordinary day.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     CTA Banner
+	     Call-to-action to get tickets
+	     ============================================ -->
+	<section class="cta-banner">
+		<div class="container cta-banner__content">
+			<h2 class="cta-banner__title">Ready to Rally?</h2>
+			<p class="cta-banner__text">
+				Secure your spot at the most anticipated women's tennis event of the year.
+				Limited tickets available.
+			</p>
+			<a href="tickets.html" class="btn btn--white">Get Your Tickets Now</a>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     Footer
+	     Links, social icons, contact info
+	     ============================================ -->
+	<footer class="footer">
+		<div class="container">
+			<div class="footer__grid">
+				<!-- About Column -->
+				<div class="footer__column">
+					<div class="footer__logo">Rally <span>&</span> <span>Rosé</span></div>
+					<p class="footer__about">
+						A celebration of women's tennis, fine wine, and the
+						spirit of competition. Join us for an unforgettable experience.
+					</p>
+				</div>
+
+				<!-- Quick Links -->
+				<div class="footer__column">
+					<h4 class="footer__title">Quick Links</h4>
+					<nav class="footer__links">
+						<a href="index.html" class="footer__link">Home</a>
+						<a href="schedule.html" class="footer__link">Schedule</a>
+						<a href="tickets.html" class="footer__link">Tickets</a>
+						<a href="sponsors.html" class="footer__link">Sponsors</a>
+					</nav>
+				</div>
+
+				<!-- Contact -->
+				<div class="footer__column">
+					<h4 class="footer__title">Contact</h4>
+					<nav class="footer__links">
+						<a href="mailto:info@rallyandrose.com" class="footer__link">info@rallyandrose.com</a>
+						<span class="footer__link">Location TBA</span>
+						<span class="footer__link">Summer 2026</span>
+					</nav>
+				</div>
+
+				<!-- Social -->
+				<div class="footer__column">
+					<h4 class="footer__title">Follow Us</h4>
+					<div class="footer__social">
+						<a href="#" class="footer__social-link" aria-label="Instagram">📷</a>
+						<a href="#" class="footer__social-link" aria-label="Facebook">📘</a>
+						<a href="#" class="footer__social-link" aria-label="Twitter">🐦</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer__bottom">
+				<p>&copy; 2026 Rally & Rosé. All rights reserved.</p>
+			</div>
+		</div>
+	</footer>
+
+	<!-- JavaScript -->
+	<script src="js/main.js"></script>
+</body>
+</html>

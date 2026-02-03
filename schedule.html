@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Rally & Rosé Tournament Schedule - View the full day of events including matches, wine tastings, and evening celebrations.">
+
+	<title>Schedule | Rally & Rosé</title>
+
+	<!-- Stylesheet -->
+	<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+	<!-- ============================================
+	     Header with Navigation
+	     ============================================ -->
+	<header class="header">
+		<div class="header__inner">
+			<a href="index.html" class="logo">
+				Rally <span>&</span> <span>Rosé</span>
+			</a>
+
+			<nav class="nav">
+				<ul class="nav__list">
+					<li><a href="index.html" class="nav__link">Home</a></li>
+					<li><a href="schedule.html" class="nav__link nav__link--active">Schedule</a></li>
+					<li><a href="tickets.html" class="nav__link">Tickets</a></li>
+					<li><a href="sponsors.html" class="nav__link">Sponsors</a></li>
+					<li><a href="tickets.html" class="btn btn--primary">Get Tickets</a></li>
+				</ul>
+			</nav>
+
+			<button class="nav-toggle" aria-label="Toggle navigation menu">
+				<span class="nav-toggle__bar"></span>
+				<span class="nav-toggle__bar"></span>
+				<span class="nav-toggle__bar"></span>
+			</button>
+		</div>
+	</header>
+
+	<!-- Mobile Navigation -->
+	<div class="mobile-nav-overlay"></div>
+	<nav class="mobile-nav">
+		<ul class="mobile-nav__list">
+			<li><a href="index.html" class="mobile-nav__link">Home</a></li>
+			<li><a href="schedule.html" class="mobile-nav__link mobile-nav__link--active">Schedule</a></li>
+			<li><a href="tickets.html" class="mobile-nav__link">Tickets</a></li>
+			<li><a href="sponsors.html" class="mobile-nav__link">Sponsors</a></li>
+			<li><a href="tickets.html" class="btn btn--primary" style="margin-top: 1rem;">Get Tickets</a></li>
+		</ul>
+	</nav>
+
+	<!-- ============================================
+	     Page Hero
+	     ============================================ -->
+	<section class="hero hero--page">
+		<div class="hero__content">
+			<p class="hero__tagline">Plan Your Day</p>
+			<h1 class="hero__title">Event <span>Schedule</span></h1>
+			<p class="hero__subtitle">
+				From morning matches to evening celebrations, every moment is crafted
+				for an unforgettable experience.
+			</p>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     Schedule Timeline
+	     Visual timeline of the day's events
+	     ============================================ -->
+	<section class="section section--white">
+		<div class="container">
+			<h2 class="text-center" style="margin-bottom: var(--space-xl);">A Day at Rally & Rosé</h2>
+
+			<div class="schedule-timeline">
+				<!-- Morning Session -->
+				<div class="schedule-item">
+					<div class="schedule-item__time">8:00 AM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--special">Welcome</span>
+						<h3 class="schedule-item__title">Gates Open & Welcome Reception</h3>
+						<p class="schedule-item__desc">
+							Arrive early to explore the venue, enjoy complimentary coffee and
+							pastries, and find your perfect courtside spot. Welcome bags
+							available for VIP ticket holders.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">9:00 AM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--match">Match</span>
+						<h3 class="schedule-item__title">Opening Doubles Match</h3>
+						<p class="schedule-item__desc">
+							The tournament kicks off with an exciting doubles match featuring
+							rising stars of women's tennis. An energetic start to the day's
+							competition.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">10:30 AM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--match">Match</span>
+						<h3 class="schedule-item__title">Singles Quarter-Finals</h3>
+						<p class="schedule-item__desc">
+							Four intense quarter-final matches across two courts. Watch the
+							competition heat up as players battle for a spot in the semis.
+						</p>
+					</div>
+				</div>
+
+				<!-- Lunch Break -->
+				<div class="schedule-item">
+					<div class="schedule-item__time">12:30 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--food">Food & Wine</span>
+						<h3 class="schedule-item__title">Rosé Lunch Experience</h3>
+						<p class="schedule-item__desc">
+							Take a break from the action with a gourmet lunch featuring
+							seasonal dishes paired with our curated selection of rosé wines.
+							Premium and VIP ticket holders enjoy reserved seating.
+						</p>
+					</div>
+				</div>
+
+				<!-- Afternoon Session -->
+				<div class="schedule-item">
+					<div class="schedule-item__time">2:00 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--special">Special Event</span>
+						<h3 class="schedule-item__title">Pro Tennis Clinic</h3>
+						<p class="schedule-item__desc">
+							VIP exclusive! Join professional players for tips, techniques,
+							and a fun interactive session on the practice courts. Rackets
+							provided, all skill levels welcome.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">3:30 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--match">Match</span>
+						<h3 class="schedule-item__title">Singles Semi-Finals</h3>
+						<p class="schedule-item__desc">
+							The stakes get higher! Watch the top four players compete for
+							their spot in the championship final. These matches promise
+							intense rallies and dramatic moments.
+						</p>
+					</div>
+				</div>
+
+				<!-- Evening Events -->
+				<div class="schedule-item">
+					<div class="schedule-item__time">5:30 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--food">Food & Wine</span>
+						<h3 class="schedule-item__title">Sunset Wine Tasting</h3>
+						<p class="schedule-item__desc">
+							As the afternoon matches conclude, join our sommelier for a
+							guided tasting of exceptional rosé wines from renowned vineyards.
+							Light appetizers and stunning views included.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">7:00 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--match">Match</span>
+						<h3 class="schedule-item__title">Championship Final</h3>
+						<p class="schedule-item__desc">
+							The main event! Under the lights, the two finalists compete for
+							the Rally & Rosé championship title. An electrifying atmosphere
+							as we crown our champion.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">9:00 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--party">After Party</span>
+						<h3 class="schedule-item__title">Victory Celebration Soirée</h3>
+						<p class="schedule-item__desc">
+							The perfect finale! Join players, sponsors, and fellow guests
+							for an elegant evening celebration featuring live music,
+							dancing, premium wine, and gourmet bites under the stars.
+						</p>
+					</div>
+				</div>
+
+				<div class="schedule-item">
+					<div class="schedule-item__time">11:00 PM</div>
+					<div class="schedule-item__dot"></div>
+					<div class="schedule-item__content">
+						<span class="schedule-badge schedule-badge--special">Farewell</span>
+						<h3 class="schedule-item__title">Event Concludes</h3>
+						<p class="schedule-item__desc">
+							As the evening winds down, take home memories of an extraordinary
+							day. Thank you for being part of Rally & Rosé!
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     Schedule Note
+	     ============================================ -->
+	<section class="section section--pink">
+		<div class="container text-center">
+			<h3>Schedule Subject to Change</h3>
+			<p style="max-width: 600px; margin: var(--space-sm) auto var(--space-lg);">
+				Event times are approximate and may be adjusted based on match duration.
+				Arrive early to ensure you don't miss any of the action!
+			</p>
+			<a href="tickets.html" class="btn btn--primary">Secure Your Spot</a>
+		</div>
+	</section>
+
+	<!-- ============================================
+	     Footer
+	     ============================================ -->
+	<footer class="footer">
+		<div class="container">
+			<div class="footer__grid">
+				<div class="footer__column">
+					<div class="footer__logo">Rally <span>&</span> <span>Rosé</span></div>
+					<p class="footer__about">
+						A celebration of women's tennis, fine wine, and the
+						spirit of competition. Join us for an unforgettable experience.
+					</p>
+				</div>
+
+				<div class="footer__column">
+					<h4 class="footer__title">Quick Links</h4>
+					<nav class="footer__links">
+						<a href="index.html" class="footer__link">Home</a>
+						<a href="schedule.html" class="footer__link">Schedule</a>
+						<a href="tickets.html" class="footer__link">Tickets</a>
+						<a href="sponsors.html" class="footer__link">Sponsors</a>
+					</nav>
+				</div>
+
+				<div class="footer__column">
+					<h4 class="footer__title">Contact</h4>
+					<nav class="footer__links">
+						<a href="mailto:info@rallyandrose.com" class="footer__link">info@rallyandrose.com</a>
+						<span class="footer__link">Location TBA</span>
+						<span class="footer__link">Summer 2026</span>
+					</nav>
+				</div>
+
+				<div class="footer__column">
+					<h4 class="footer__title">Follow Us</h4>
+					<div class="footer__social">
+						<a href="#" class="footer__social-link" aria-label="Instagram">📷</a>
+						<a href="#" class="footer__social-link" aria-label="Facebook">📘</a>
+						<a href="#" class="footer__social-link" aria-label="Twitter">🐦</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer__bottom">
+				<p>&copy; 2026 Rally & Rosé. All rights reserved.</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/main.js"></script>
+</body>
+</html>

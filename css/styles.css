@@ -1,0 +1,1265 @@
+/* ============================================
+   Rally & Rosé - Main Stylesheet
+   A chic women's tennis tournament
+   ============================================ */
+
+/* --------------------------------------------
+   Google Fonts Import
+   - Playfair Display: Elegant serif for headlines
+   - Lato: Clean sans-serif for body text
+   -------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* --------------------------------------------
+   CSS Custom Properties (Brand Colors)
+   Extracted from the Rally & Rosé brand guide
+   -------------------------------------------- */
+:root {
+	/* Primary Brand Colors */
+	--blush-pink: #FADADD;      /* Light background - soft, feminine */
+	--coral: #E8846A;           /* Primary accent - energetic, warm */
+	--deep-navy: #1E2A4A;       /* Text & headers - sophisticated */
+	--soft-peach: #F8D7DA;      /* Secondary background - subtle warmth */
+	--lime-green: #C4D600;      /* Tennis ball accent - sporty pop */
+	--white: #FFFFFF;           /* Clean sections */
+
+	/* Derived/Utility Colors */
+	--coral-dark: #D6735A;      /* Darker coral for hover states */
+	--coral-light: #F4A08E;     /* Lighter coral for subtle accents */
+	--navy-light: #2E3A5A;      /* Lighter navy for secondary text */
+	--shadow-color: rgba(30, 42, 74, 0.1);  /* Soft shadow using navy */
+
+	/* Typography */
+	--font-headline: 'Playfair Display', Georgia, serif;
+	--font-body: 'Lato', 'Open Sans', sans-serif;
+
+	/* Spacing Scale */
+	--space-xs: 0.5rem;
+	--space-sm: 1rem;
+	--space-md: 1.5rem;
+	--space-lg: 2rem;
+	--space-xl: 3rem;
+	--space-xxl: 5rem;
+
+	/* Border Radius */
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-full: 50px;
+
+	/* Transitions */
+	--transition-fast: 0.2s ease;
+	--transition-normal: 0.3s ease;
+
+	/* Container Width */
+	--container-max: 1200px;
+}
+
+/* --------------------------------------------
+   CSS Reset / Normalize
+   Ensures consistent baseline across browsers
+   -------------------------------------------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	/* Smooth scrolling for anchor links */
+	scroll-behavior: smooth;
+	font-size: 16px;
+}
+
+body {
+	font-family: var(--font-body);
+	font-weight: 400;
+	line-height: 1.6;
+	color: var(--deep-navy);
+	background-color: var(--white);
+	/* Prevent horizontal scroll from decorative elements */
+	overflow-x: hidden;
+}
+
+/* Remove default list styles */
+ul, ol {
+	list-style: none;
+}
+
+/* Remove default link styles */
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+/* Make images responsive by default */
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* Remove default button styles */
+button {
+	font-family: inherit;
+	font-size: inherit;
+	cursor: pointer;
+	border: none;
+	background: none;
+}
+
+/* --------------------------------------------
+   Typography Styles
+   Establishes visual hierarchy
+   -------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-headline);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--deep-navy);
+}
+
+h1 {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+	/* clamp() provides responsive sizing:
+	   minimum 2.5rem, preferred 5vw, maximum 4rem */
+}
+
+h2 {
+	font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h4 {
+	font-size: 1.25rem;
+}
+
+p {
+	margin-bottom: var(--space-sm);
+}
+
+/* Elegant script-style accent text */
+.accent-text {
+	font-family: var(--font-headline);
+	font-style: italic;
+	color: var(--coral);
+}
+
+/* --------------------------------------------
+   Layout Utilities
+   Reusable container and spacing classes
+   -------------------------------------------- */
+.container {
+	width: 100%;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--space-md);
+}
+
+.section {
+	padding: var(--space-xxl) 0;
+}
+
+/* Background color variations for sections */
+.section--pink {
+	background-color: var(--blush-pink);
+}
+
+.section--peach {
+	background-color: var(--soft-peach);
+}
+
+.section--white {
+	background-color: var(--white);
+}
+
+.section--navy {
+	background-color: var(--deep-navy);
+	color: var(--white);
+}
+
+.section--navy h2,
+.section--navy h3 {
+	color: var(--white);
+}
+
+/* Text alignment utilities */
+.text-center {
+	text-align: center;
+}
+
+/* --------------------------------------------
+   Button Styles
+   Primary and secondary button variants
+   -------------------------------------------- */
+.btn {
+	display: inline-block;
+	padding: var(--space-sm) var(--space-lg);
+	font-family: var(--font-body);
+	font-weight: 700;
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	border-radius: var(--radius-full);
+	transition: all var(--transition-normal);
+	cursor: pointer;
+}
+
+/* Primary button - coral background */
+.btn--primary {
+	background-color: var(--coral);
+	color: var(--white);
+	border: 2px solid var(--coral);
+}
+
+.btn--primary:hover {
+	background-color: var(--coral-dark);
+	border-color: var(--coral-dark);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 15px rgba(232, 132, 106, 0.4);
+}
+
+/* Secondary button - outline style */
+.btn--secondary {
+	background-color: transparent;
+	color: var(--coral);
+	border: 2px solid var(--coral);
+}
+
+.btn--secondary:hover {
+	background-color: var(--coral);
+	color: var(--white);
+}
+
+/* White button variant for dark backgrounds */
+.btn--white {
+	background-color: var(--white);
+	color: var(--coral);
+	border: 2px solid var(--white);
+}
+
+.btn--white:hover {
+	background-color: transparent;
+	color: var(--white);
+}
+
+/* --------------------------------------------
+   Header & Navigation
+   Fixed header with responsive mobile menu
+   -------------------------------------------- */
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	background-color: var(--white);
+	box-shadow: 0 2px 20px var(--shadow-color);
+	transition: background-color var(--transition-normal);
+}
+
+.header__inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: var(--space-sm) var(--space-md);
+	max-width: var(--container-max);
+	margin: 0 auto;
+}
+
+/* Logo styling */
+.logo {
+	font-family: var(--font-headline);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--deep-navy);
+}
+
+.logo span {
+	/* The "&" and "Rosé" in coral */
+	color: var(--coral);
+}
+
+/* Desktop navigation */
+.nav {
+	display: none;
+}
+
+.nav__list {
+	display: flex;
+	gap: var(--space-lg);
+	align-items: center;
+}
+
+.nav__link {
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--deep-navy);
+	position: relative;
+	transition: color var(--transition-fast);
+}
+
+/* Animated underline on hover */
+.nav__link::after {
+	content: '';
+	position: absolute;
+	bottom: -4px;
+	left: 0;
+	width: 0;
+	height: 2px;
+	background-color: var(--coral);
+	transition: width var(--transition-normal);
+}
+
+.nav__link:hover,
+.nav__link--active {
+	color: var(--coral);
+}
+
+.nav__link:hover::after,
+.nav__link--active::after {
+	width: 100%;
+}
+
+/* Mobile menu toggle button */
+.nav-toggle {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	padding: 5px;
+	z-index: 1001;
+}
+
+.nav-toggle__bar {
+	width: 25px;
+	height: 3px;
+	background-color: var(--deep-navy);
+	border-radius: 2px;
+	transition: all var(--transition-normal);
+}
+
+/* Hamburger to X animation when menu is open */
+.nav-toggle--active .nav-toggle__bar:nth-child(1) {
+	transform: rotate(45deg) translate(6px, 6px);
+}
+
+.nav-toggle--active .nav-toggle__bar:nth-child(2) {
+	opacity: 0;
+}
+
+.nav-toggle--active .nav-toggle__bar:nth-child(3) {
+	transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile navigation menu (slide-in overlay) */
+.mobile-nav {
+	position: fixed;
+	top: 0;
+	right: -100%;
+	width: 80%;
+	max-width: 300px;
+	height: 100vh;
+	background-color: var(--white);
+	padding: calc(var(--space-xxl) + 20px) var(--space-lg) var(--space-lg);
+	box-shadow: -5px 0 30px var(--shadow-color);
+	transition: right var(--transition-normal);
+	z-index: 999;
+}
+
+.mobile-nav--open {
+	right: 0;
+}
+
+.mobile-nav__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+}
+
+.mobile-nav__link {
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--deep-navy);
+	display: block;
+	padding: var(--space-xs) 0;
+	border-bottom: 1px solid var(--blush-pink);
+	transition: color var(--transition-fast);
+}
+
+.mobile-nav__link:hover,
+.mobile-nav__link--active {
+	color: var(--coral);
+}
+
+/* Overlay behind mobile menu */
+.mobile-nav-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(30, 42, 74, 0.5);
+	opacity: 0;
+	visibility: hidden;
+	transition: all var(--transition-normal);
+	z-index: 998;
+}
+
+.mobile-nav-overlay--visible {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* --------------------------------------------
+   Hero Section
+   Large visual header with gradient overlay
+   -------------------------------------------- */
+.hero {
+	position: relative;
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	/* Gradient background as placeholder for hero image */
+	background: linear-gradient(
+		135deg,
+		var(--blush-pink) 0%,
+		var(--soft-peach) 50%,
+		var(--coral-light) 100%
+	);
+	padding-top: 80px; /* Account for fixed header */
+	overflow: hidden;
+}
+
+/* Decorative tennis court lines */
+.hero::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 80%;
+	max-width: 800px;
+	height: 60%;
+	border: 3px solid rgba(255, 255, 255, 0.3);
+	border-radius: var(--radius-sm);
+	pointer-events: none;
+}
+
+/* Center service line */
+.hero::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 3px;
+	height: 40%;
+	background-color: rgba(255, 255, 255, 0.3);
+	pointer-events: none;
+}
+
+.hero__content {
+	position: relative;
+	z-index: 1;
+	max-width: 800px;
+	padding: var(--space-lg);
+}
+
+.hero__tagline {
+	font-family: var(--font-headline);
+	font-style: italic;
+	font-size: 1.25rem;
+	color: var(--coral);
+	margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+	font-size: clamp(3rem, 8vw, 5.5rem);
+	color: var(--deep-navy);
+	margin-bottom: var(--space-md);
+	line-height: 1.1;
+}
+
+.hero__title span {
+	/* "Rosé" in coral */
+	color: var(--coral);
+}
+
+.hero__subtitle {
+	font-size: 1.25rem;
+	color: var(--navy-light);
+	margin-bottom: var(--space-lg);
+	max-width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.hero__date {
+	display: inline-block;
+	background-color: var(--deep-navy);
+	color: var(--white);
+	padding: var(--space-sm) var(--space-lg);
+	border-radius: var(--radius-full);
+	font-weight: 700;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	margin-bottom: var(--space-lg);
+}
+
+.hero__buttons {
+	display: flex;
+	gap: var(--space-sm);
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+/* Decorative tennis ball accent */
+.tennis-ball {
+	position: absolute;
+	width: 60px;
+	height: 60px;
+	background-color: var(--lime-green);
+	border-radius: 50%;
+	/* Tennis ball seam simulation */
+	box-shadow:
+		inset -5px 5px 0 rgba(255, 255, 255, 0.3),
+		0 10px 30px rgba(196, 214, 0, 0.3);
+}
+
+.tennis-ball--1 {
+	top: 20%;
+	right: 10%;
+	animation: float 6s ease-in-out infinite;
+}
+
+.tennis-ball--2 {
+	bottom: 25%;
+	left: 8%;
+	width: 40px;
+	height: 40px;
+	animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+	0%, 100% {
+		transform: translateY(0) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-20px) rotate(180deg);
+	}
+}
+
+/* Page hero - smaller version for inner pages */
+.hero--page {
+	min-height: 40vh;
+	padding: calc(80px + var(--space-xxl)) 0 var(--space-xxl);
+}
+
+.hero--page .hero__title {
+	font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* --------------------------------------------
+   About Section
+   Event description with elegant styling
+   -------------------------------------------- */
+.about {
+	position: relative;
+}
+
+.about__content {
+	max-width: 800px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.about__intro {
+	font-size: 1.25rem;
+	color: var(--navy-light);
+	margin-bottom: var(--space-lg);
+}
+
+.about__features {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--space-md);
+	margin-top: var(--space-xl);
+}
+
+.about__feature {
+	text-align: center;
+	padding: var(--space-md);
+}
+
+.about__feature-icon {
+	font-size: 2.5rem;
+	margin-bottom: var(--space-sm);
+}
+
+.about__feature-title {
+	font-family: var(--font-headline);
+	font-size: 1.1rem;
+	margin-bottom: var(--space-xs);
+}
+
+/* --------------------------------------------
+   Highlights Section
+   4-card grid showcasing event features
+   -------------------------------------------- */
+.highlights__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--space-lg);
+	margin-top: var(--space-xl);
+}
+
+.highlight-card {
+	background-color: var(--white);
+	border-radius: var(--radius-md);
+	padding: var(--space-lg);
+	text-align: center;
+	box-shadow: 0 10px 40px var(--shadow-color);
+	transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+	position: relative;
+	overflow: hidden;
+}
+
+.highlight-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 20px 60px rgba(30, 42, 74, 0.15);
+}
+
+/* Decorative accent line at top of card */
+.highlight-card::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	background: linear-gradient(90deg, var(--coral), var(--coral-light));
+}
+
+.highlight-card__icon {
+	font-size: 3rem;
+	margin-bottom: var(--space-md);
+}
+
+.highlight-card__title {
+	font-family: var(--font-headline);
+	font-size: 1.5rem;
+	margin-bottom: var(--space-sm);
+	color: var(--deep-navy);
+}
+
+.highlight-card__text {
+	color: var(--navy-light);
+	font-size: 0.95rem;
+}
+
+/* --------------------------------------------
+   CTA Banner Section
+   Full-width call-to-action
+   -------------------------------------------- */
+.cta-banner {
+	background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+	padding: var(--space-xxl) 0;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+}
+
+/* Decorative wine glass/swirl shapes */
+.cta-banner::before,
+.cta-banner::after {
+	content: '';
+	position: absolute;
+	width: 200px;
+	height: 200px;
+	border-radius: 50%;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cta-banner::before {
+	top: -100px;
+	left: -50px;
+}
+
+.cta-banner::after {
+	bottom: -100px;
+	right: -50px;
+}
+
+.cta-banner__content {
+	position: relative;
+	z-index: 1;
+}
+
+.cta-banner__title {
+	color: var(--white);
+	margin-bottom: var(--space-sm);
+}
+
+.cta-banner__text {
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 1.2rem;
+	margin-bottom: var(--space-lg);
+}
+
+/* --------------------------------------------
+   Schedule Page Styles
+   Timeline and event cards
+   -------------------------------------------- */
+.schedule-timeline {
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.schedule-item {
+	display: flex;
+	gap: var(--space-lg);
+	margin-bottom: var(--space-lg);
+	position: relative;
+}
+
+/* Vertical timeline line */
+.schedule-item::before {
+	content: '';
+	position: absolute;
+	left: 85px;
+	top: 0;
+	bottom: -var(--space-lg);
+	width: 2px;
+	background-color: var(--blush-pink);
+}
+
+.schedule-item:last-child::before {
+	display: none;
+}
+
+.schedule-item__time {
+	flex-shrink: 0;
+	width: 80px;
+	text-align: right;
+	font-weight: 700;
+	color: var(--coral);
+	font-size: 0.95rem;
+}
+
+.schedule-item__dot {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	background-color: var(--coral);
+	border-radius: 50%;
+	margin-top: 4px;
+	position: relative;
+	z-index: 1;
+}
+
+.schedule-item__content {
+	flex: 1;
+	background-color: var(--white);
+	padding: var(--space-md);
+	border-radius: var(--radius-md);
+	box-shadow: 0 5px 20px var(--shadow-color);
+}
+
+.schedule-item__title {
+	font-family: var(--font-headline);
+	font-size: 1.25rem;
+	margin-bottom: var(--space-xs);
+}
+
+.schedule-item__desc {
+	color: var(--navy-light);
+	font-size: 0.95rem;
+}
+
+/* Event type badges */
+.schedule-badge {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: var(--radius-full);
+	font-size: 0.75rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-bottom: var(--space-xs);
+}
+
+.schedule-badge--match {
+	background-color: var(--lime-green);
+	color: var(--deep-navy);
+}
+
+.schedule-badge--food {
+	background-color: var(--coral-light);
+	color: var(--deep-navy);
+}
+
+.schedule-badge--party {
+	background-color: var(--deep-navy);
+	color: var(--white);
+}
+
+.schedule-badge--special {
+	background-color: var(--blush-pink);
+	color: var(--deep-navy);
+}
+
+/* --------------------------------------------
+   Tickets Page Styles
+   Pricing cards and FAQ
+   -------------------------------------------- */
+.pricing-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: var(--space-lg);
+	margin-top: var(--space-xl);
+}
+
+.pricing-card {
+	background-color: var(--white);
+	border-radius: var(--radius-lg);
+	padding: var(--space-xl);
+	text-align: center;
+	box-shadow: 0 10px 40px var(--shadow-color);
+	position: relative;
+	transition: transform var(--transition-normal);
+}
+
+.pricing-card:hover {
+	transform: translateY(-5px);
+}
+
+/* Featured/Popular card styling */
+.pricing-card--featured {
+	border: 3px solid var(--coral);
+	transform: scale(1.05);
+}
+
+.pricing-card--featured:hover {
+	transform: scale(1.05) translateY(-5px);
+}
+
+.pricing-card__badge {
+	position: absolute;
+	top: -15px;
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: var(--coral);
+	color: var(--white);
+	padding: 8px 20px;
+	border-radius: var(--radius-full);
+	font-weight: 700;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+
+.pricing-card__name {
+	font-family: var(--font-headline);
+	font-size: 1.5rem;
+	margin-bottom: var(--space-sm);
+	color: var(--deep-navy);
+}
+
+.pricing-card__price {
+	font-size: 3rem;
+	font-weight: 700;
+	color: var(--coral);
+	margin-bottom: var(--space-md);
+}
+
+.pricing-card__price span {
+	font-size: 1rem;
+	color: var(--navy-light);
+}
+
+.pricing-card__features {
+	margin-bottom: var(--space-lg);
+	text-align: left;
+}
+
+.pricing-card__feature {
+	padding: var(--space-xs) 0;
+	border-bottom: 1px solid var(--blush-pink);
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.pricing-card__feature::before {
+	content: '✓';
+	color: var(--lime-green);
+	font-weight: 700;
+}
+
+/* FAQ Accordion */
+.faq {
+	max-width: 800px;
+	margin: 0 auto;
+}
+
+.faq__item {
+	background-color: var(--white);
+	border-radius: var(--radius-md);
+	margin-bottom: var(--space-sm);
+	box-shadow: 0 2px 10px var(--shadow-color);
+	overflow: hidden;
+}
+
+.faq__question {
+	width: 100%;
+	padding: var(--space-md);
+	text-align: left;
+	font-family: var(--font-headline);
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--deep-navy);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	cursor: pointer;
+	transition: background-color var(--transition-fast);
+}
+
+.faq__question:hover {
+	background-color: var(--blush-pink);
+}
+
+.faq__icon {
+	font-size: 1.5rem;
+	color: var(--coral);
+	transition: transform var(--transition-normal);
+}
+
+.faq__item--open .faq__icon {
+	transform: rotate(45deg);
+}
+
+.faq__answer {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height var(--transition-normal);
+}
+
+.faq__item--open .faq__answer {
+	max-height: 300px;
+}
+
+.faq__answer-content {
+	padding: 0 var(--space-md) var(--space-md);
+	color: var(--navy-light);
+}
+
+/* --------------------------------------------
+   Sponsors Page Styles
+   Sponsor tiers and logos
+   -------------------------------------------- */
+.sponsors-tier {
+	margin-bottom: var(--space-xxl);
+}
+
+.sponsors-tier__title {
+	text-align: center;
+	font-family: var(--font-headline);
+	font-size: 1.5rem;
+	margin-bottom: var(--space-lg);
+	position: relative;
+	display: inline-block;
+	width: 100%;
+}
+
+/* Decorative line under tier title */
+.sponsors-tier__title::after {
+	content: '';
+	display: block;
+	width: 60px;
+	height: 3px;
+	background-color: var(--coral);
+	margin: var(--space-sm) auto 0;
+}
+
+.sponsors-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--space-lg);
+}
+
+.sponsor-logo {
+	background-color: var(--white);
+	border-radius: var(--radius-md);
+	padding: var(--space-lg);
+	box-shadow: 0 5px 20px var(--shadow-color);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.sponsor-logo:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+/* Different sizes for sponsor tiers */
+.sponsor-logo--gold {
+	width: 200px;
+	height: 120px;
+}
+
+.sponsor-logo--silver {
+	width: 160px;
+	height: 100px;
+}
+
+.sponsor-logo--bronze {
+	width: 140px;
+	height: 80px;
+}
+
+/* Placeholder text for sponsor logos */
+.sponsor-logo__placeholder {
+	font-family: var(--font-headline);
+	color: var(--navy-light);
+	font-size: 0.9rem;
+	text-align: center;
+}
+
+/* Partnership CTA */
+.partnership-cta {
+	background-color: var(--blush-pink);
+	border-radius: var(--radius-lg);
+	padding: var(--space-xl);
+	text-align: center;
+	max-width: 600px;
+	margin: 0 auto;
+}
+
+.partnership-cta__title {
+	margin-bottom: var(--space-sm);
+}
+
+.partnership-cta__text {
+	color: var(--navy-light);
+	margin-bottom: var(--space-lg);
+}
+
+/* --------------------------------------------
+   Footer Styles
+   Links, social icons, contact info
+   -------------------------------------------- */
+.footer {
+	background-color: var(--deep-navy);
+	color: var(--white);
+	padding: var(--space-xxl) 0 var(--space-lg);
+}
+
+.footer__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: var(--space-xl);
+	margin-bottom: var(--space-xl);
+}
+
+.footer__logo {
+	font-family: var(--font-headline);
+	font-size: 1.5rem;
+	margin-bottom: var(--space-md);
+}
+
+.footer__logo span {
+	color: var(--coral);
+}
+
+.footer__about {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 0.95rem;
+}
+
+.footer__title {
+	font-family: var(--font-headline);
+	font-size: 1.1rem;
+	margin-bottom: var(--space-md);
+	color: var(--white);
+}
+
+.footer__links {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xs);
+}
+
+.footer__link {
+	color: rgba(255, 255, 255, 0.7);
+	transition: color var(--transition-fast);
+}
+
+.footer__link:hover {
+	color: var(--coral);
+}
+
+.footer__social {
+	display: flex;
+	gap: var(--space-sm);
+}
+
+.footer__social-link {
+	width: 40px;
+	height: 40px;
+	background-color: rgba(255, 255, 255, 0.1);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--white);
+	font-size: 1.2rem;
+	transition: all var(--transition-fast);
+}
+
+.footer__social-link:hover {
+	background-color: var(--coral);
+	transform: translateY(-3px);
+}
+
+.footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding-top: var(--space-lg);
+	text-align: center;
+	color: rgba(255, 255, 255, 0.5);
+	font-size: 0.9rem;
+}
+
+/* --------------------------------------------
+   Responsive Design
+   Mobile-first with tablet and desktop breakpoints
+   -------------------------------------------- */
+
+/* Tablet breakpoint - 768px */
+@media (min-width: 768px) {
+	/* Show desktop nav, hide mobile toggle */
+	.nav {
+		display: block;
+	}
+
+	.nav-toggle {
+		display: none;
+	}
+
+	.mobile-nav,
+	.mobile-nav-overlay {
+		display: none;
+	}
+
+	/* Larger hero on tablet */
+	.hero__content {
+		padding: var(--space-xl);
+	}
+
+	/* Horizontal button layout */
+	.hero__buttons {
+		flex-direction: row;
+	}
+
+	/* Schedule timeline adjustments */
+	.schedule-item__time {
+		width: 100px;
+	}
+
+	.schedule-item::before {
+		left: 108px;
+	}
+}
+
+/* Desktop breakpoint - 1024px */
+@media (min-width: 1024px) {
+	/* Increased spacing for larger screens */
+	.section {
+		padding: var(--space-xxl) 0;
+	}
+
+	/* Hero enhancements */
+	.hero {
+		min-height: 100vh;
+	}
+
+	/* Larger pricing cards */
+	.pricing-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	/* Footer grid columns */
+	.footer__grid {
+		grid-template-columns: 2fr 1fr 1fr 1fr;
+	}
+}
+
+/* Large desktop - 1200px+ */
+@media (min-width: 1200px) {
+	.container {
+		padding: 0 var(--space-lg);
+	}
+
+	/* Even larger highlight cards spacing */
+	.highlights__grid {
+		gap: var(--space-xl);
+	}
+}
+
+/* --------------------------------------------
+   Animation Utilities
+   Subtle entrance animations
+   -------------------------------------------- */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-in-up {
+	animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Stagger animations for card grids */
+.highlights__grid .highlight-card:nth-child(1) { animation-delay: 0.1s; }
+.highlights__grid .highlight-card:nth-child(2) { animation-delay: 0.2s; }
+.highlights__grid .highlight-card:nth-child(3) { animation-delay: 0.3s; }
+.highlights__grid .highlight-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Wine swirl decorative element */
+.wine-swirl {
+	position: absolute;
+	width: 150px;
+	height: 150px;
+	border: 3px solid var(--coral-light);
+	border-radius: 50%;
+	opacity: 0.3;
+}
+
+.wine-swirl::before {
+	content: '';
+	position: absolute;
+	top: 20%;
+	left: 20%;
+	width: 60%;
+	height: 60%;
+	border: 2px solid var(--coral-light);
+	border-radius: 50%;
+}
